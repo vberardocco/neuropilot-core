@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    name: Python (ruff + black + pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+
+      - name: Set up Python + install packages + pytest
+        run: |
+          uv python install 3.11
+          uv venv
+          uv pip install -e packages/eeg-core -e packages/cli pytest
+
+      - name: Lint (ruff)
+        run: uvx ruff check .
+
+      - name: Format check (black)
+        run: uvx black --check .
+
+      - name: Test (pytest)
+        # Runs the real eeg-core + CLI tests against the committed sample (offline).
+        run: uv run pytest

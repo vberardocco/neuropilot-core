@@ -1,0 +1,50 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+build/
+dist/
+wheels/
+
+# Virtual envs
+.venv/
+venv/
+.python-version
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# uv / poetry lock files (left tracked once stable)
+
+# ---------- Env & secrets ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---------- EEG data & generated artifacts ----------
+*.edf
+*.bdf
+*.fif
+*.fif.gz
+results/
+outputs/
+*.png
+*.svg
+!docs/**/*.png
+!docs/**/*.svg
+# Whitelisted, license-clean sample (tracked on purpose):
+!examples/eegbci/S001R01.edf
+
+# ---------- OS / Editor ----------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
